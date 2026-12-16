@@ -6,7 +6,7 @@ from sqlalchemy_utc import UtcDateTime
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from appserver.apps.calendar.models import Calendar
+    from appserver.apps.calendar.models import Calendar, Booking
 
 # user model
 class User(SQLModel, table=True):
@@ -23,10 +23,13 @@ class User(SQLModel, table=True):
     is_host: bool = Field(default=False, description="사용자가 호스트인지 여부")
 
     oauth_accounts = list["OAuthAccount"] = Relationship(back_populates="user")
+
     calendar: "Calendar" = Relationship(
         back_populates="host",
         sa_relationship_kwargs={"uselist": False, "single_parent": True},
     )
+
+    bookings: list["Booking"] = Relationship(back_populates="guest")
 
     created_at: AwareDatetime = Field(
         default=None,
