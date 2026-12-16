@@ -26,6 +26,8 @@ async def use_sesseion():
     async with async_sesseion_factory() as session:
         yield session
 
-engine = create_engine()
+DSN = "sqlite+aiosqlite:///./local.db"
 
-async_sesseion_factory = create_sesseion()
+engine = create_engine(DSN)
+
+async_sesseion_factory = create_sesseion(engine)

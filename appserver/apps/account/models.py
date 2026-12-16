@@ -22,7 +22,7 @@ class User(SQLModel, table=True):
     password: str = Field(max_length=128, description="사용자 비밀번호")
     is_host: bool = Field(default=False, description="사용자가 호스트인지 여부")
 
-    oauth_accounts = list["OAuthAccount"] = Relationship(back_populates="user")
+    oauth_accounts: list["OAuthAccount"] = Relationship(back_populates="user")
 
     calendar: "Calendar" = Relationship(
         back_populates="host",

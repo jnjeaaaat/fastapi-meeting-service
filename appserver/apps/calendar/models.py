@@ -17,7 +17,7 @@ class Calendar(SQLModel, table=True):
         description="게스트와 나눌 주제들"
     )
     description: str = Field(sa_type=Text, description="게스트에게 보여 줄 설명")
-    google_calendar_id = Field(max_length=1024, description="Google Calendar ID")
+    google_calendar_id: str = Field(max_length=1024, description="Google Calendar ID")
 
     host_id: int = Field(foreign_key="users.id", unique=True)
     host: "User" = Relationship(
