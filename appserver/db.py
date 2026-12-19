@@ -4,6 +4,8 @@ from sqlalchemy.ext.asyncio import(
     AsyncSession,
     AsyncEngine,
 )
+from typing import Annotated
+from fastapi import Depends
 
 def create_engine(dsn: str):
     return create_async_engine(
@@ -22,7 +24,7 @@ def create_session(async_engine: AsyncEngine | None = None):
         class_=AsyncSession,
     )
 
-async def use_sesseion():
+async def use_session():
     async with async_sesseion_factory() as session:
         yield session
 
@@ -31,3 +33,5 @@ DSN = "sqlite+aiosqlite:///./local.db"
 engine = create_engine(DSN)
 
 async_sesseion_factory = create_session(engine)
+
+DbSessionDep = Annotated[AsyncEngine, Depends(use_session)]
