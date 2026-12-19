@@ -11,7 +11,7 @@ def create_engine(dsn: str):
         echo=True,
     )
 
-def create_sesseion(async_engine: AsyncEngine | None = None):
+def create_session(async_engine: AsyncEngine | None = None):
     if async_engine is None:
         async_engine = create_engine()
 
@@ -30,4 +30,4 @@ DSN = "sqlite+aiosqlite:///./local.db"
 
 engine = create_engine(DSN)
 
-async_sesseion_factory = create_sesseion(engine)
+async_sesseion_factory = create_session(engine)
